@@ -4,7 +4,7 @@ from sklearn.datasets import load_brest_cancer
 def load_model(model_path="best_model.joblib"):
   model = joblib.load(model_path)
   return model
-def make-prediction(model,input_data):
+def make_prediction(model,input_data):
   prediction = model.predict(input_data)
   probabilities = model.predict_proba(input_data)
   result = "Malignant" if prediction[0] == 0 else "Benign"
