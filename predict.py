@@ -11,7 +11,7 @@ def make_prediction(model,input_data):
   return {
     "prediction":result,
     "probabilities":{
-      "malignant":probabilities[0][0]
+      "malignant":probabilities[0][0],
       "benign":probabilities[0][1]
     }
   }
