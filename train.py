@@ -26,12 +26,12 @@ print("\nFirst 5 rows:")
 print(X.head())
 print("\nTarget values:")
 print(Y.value_counts())
-X_train,X_test,Y_train,Y_test=train_test_split(
+X_train,X_test,y_train,y_test=train_test_split(
   X,
-  Y,
+  y,
   test_size=0.20,
   random_state=42,
-  stratify=Y
+  stratify=y
 )
 print("\nTraining samples:",X_train.shape[0])
 print("Testing samples:",X_test.shape[0])
@@ -89,7 +89,7 @@ for model_name,model in models.items():
     cv=5,
     n_jobs=-1
   )
-  grid_search.fit(X_train,Y_train)
+  grid_search.fit(X_train,y_train)
   best_models[model_name] = grid_search.best_estimator_
   results.append({
     "Model":model_name,
@@ -124,18 +124,18 @@ for model_name,model in models.items():
   print("\n"+"="*60)
   print("FINAL MODEL EVALUATION")
   print("="*60)
-  print("Accuracy:",accuracy_score(Y_test,Y_pred))
-  print("F1 Score:",f1_score(Y_test,Y_pred))
+  print("Accuracy:",accuracy_score(y_test,y_pred))
+  print("F1 Score:",f1_score(Y_test,y_pred))
   print("\nClassification Report:")
   print(
     classification_report(
-      Y_test,
-      Y_pred,
+      y_test,
+      y_pred,
       target_names=data.target_names
     )
   )
   print("\nConfusion Matrix:")
-  print(confusion_matrix(Y_test,Y_pred))
+  print(confusion_matrix(y_test,y_pred))
   joblib.dump(best_model,"best_model.joblib")
   print("\nBest model saved successfully!")
   print("Model:",best_model_name)
