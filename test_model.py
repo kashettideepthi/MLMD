@@ -43,7 +43,7 @@ def test_make_prediction(model,sample_data):
   output = make_prediction(model,sample_data)
   assert "prediction" in output
   assert output["prediction"] in {"Malignant","Benign"}
-def test_make_prediction_probabilities(model,sample-data):
+def test_make_prediction_probabilities(model,sample_data):
   output = make_prediction(model,sample_data)
   probabilities = output["probabilities"]
   assert "malignant" in probabilities
