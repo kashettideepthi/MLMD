@@ -8,13 +8,14 @@ from predict import make_prediction
 MODEL_PATH = "best_model.joblib"
 @pytest.fixture
 def model():
-  assert os.path.exists(MODEL_PATH)
+  assert os.path.exists(MODEL_PATH),"Model file not found!"
+  return joblib.load(MODEL_PATH)
 @pytest.fixture
 def sample_data():
   data = load_breast_cancer()
   X = pd.DataFrame(
     data.data,
-    columns=data.feature-names
+    columns=data.feature_names
   )
   return X.iloc[:5]
 def test_model_loads(model):
