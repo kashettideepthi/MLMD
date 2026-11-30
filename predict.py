@@ -1,6 +1,6 @@
 import joblib
 import pandas as pd
-from sklearn.datasets import load_brest_cancer
+from sklearn.datasets import load_breast_cancer
 def load_model(model_path="best_model.joblib"):
   model = joblib.load(model_path)
   return model
@@ -11,7 +11,8 @@ def make_prediction(model,input_data):
   return {
     "prediction":result,
     "probabilities":{
-      "malignant":probabilities[0][1]
+      "malignant":probabilities[0][0]
+      "benign":probabilities[0][1]
     }
   }
 if __name__=="__main__":
