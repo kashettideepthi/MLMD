@@ -125,7 +125,7 @@ for model_name,model in models.items():
   print("FINAL MODEL EVALUATION")
   print("="*60)
   print("Accuracy:",accuracy_score(y_test,y_pred))
-  print("F1 Score:",f1_score(Y_test,y_pred))
+  print("F1 Score:",f1_score(y_test,y_pred))
   print("\nClassification Report:")
   print(
     classification_report(
