@@ -57,7 +57,7 @@ param_grids = {
     "model__n_neighbors":[3,5,7,9],
     "model__weights":["uniform","distance"]
   },
-  "Decision tree":{
+  "Decision Tree":{
     "model__max_depth":[None,3,5,10],
     "model__min_samples_split":[2,5,10]
   },
