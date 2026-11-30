@@ -25,7 +25,7 @@ print("Dataset shape:",X.shape)
 print("\nFirst 5 rows:")
 print(X.head())
 print("\nTarget values:")
-print(Y.value_counts())
+print(y.value_counts())
 X_train,X_test,y_train,y_test=train_test_split(
   X,
   y,
